@@ -38,11 +38,17 @@ print(api_number.formatted_14_digit)
 - `unformatted_14_digit`: Unformatted 14-digit API number.
 - `unformatted_12_digit`: Unformatted 12-digit API number.
 - `unformatted_10_digit`: Unformatted 10-digit API number.
+- `state_code`, `county_code`: first two and next three digits of the extracted number.
+- `state_name`, `county_name`: looked up in `well_number_to_state_county.json`.
+- `well_number`: digits 6-10; `wellbore_code`: digits 11-12; `completion_code`: digits 13-14.
 
 ## Error Handling
 `APINumber` raises exceptions for invalid inputs or if no API number is found:
 - `TypeError`: Input is not a valid string.
 - `ValueError`: No API number found in the input string.
+
+## Configuration
+The JSON files (`well_numbers.json`, `well_number_to_state_county.json`) ship inside the package (`src/apinum/`) and are found relative to the module, not the working directory. `well_number_from_string(string, json_path=...)` accepts another codes file.
 
 ## Contribution
 Contributions are welcome. Follow standard practices for contributing to Python packages, such as forking the repository, making changes, and submitting a pull request.
